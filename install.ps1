@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$repository = 'Dwsy/pi-grok-native'
+$repository = 'Dwsy/pi-grok-build'
 $version = if ($env:GROK_PI_VERSION) { $env:GROK_PI_VERSION } else { 'latest' }
 $installDir = if ($env:GROK_PI_INSTALL_DIR) { $env:GROK_PI_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'grok-pi\bin' }
 

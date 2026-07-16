@@ -83,13 +83,13 @@ flowchart LR
 
 ```bash
 curl --fail --location --silent --show-error \
-  https://github.com/Dwsy/pi-grok-native/releases/latest/download/install.sh | sh
+  https://github.com/Dwsy/pi-grok-build/releases/latest/download/install.sh | sh
 ```
 
 Windows x64 请执行 PowerShell 安装脚本：
 
 ```powershell
-irm https://github.com/Dwsy/pi-grok-native/releases/latest/download/install.ps1 | iex
+irm https://github.com/Dwsy/pi-grok-build/releases/latest/download/install.ps1 | iex
 ```
 
 在任一命令前设置 `GROK_PI_VERSION=vX.Y.Z` 可安装指定版本；设置 `GROK_PI_INSTALL_DIR` 可更改安装目录。脚本会提示所需的 `PATH` 更新。

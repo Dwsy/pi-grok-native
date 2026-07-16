@@ -83,13 +83,13 @@ Every Git tag matching `v*` publishes platform binaries plus installers. The Uni
 
 ```bash
 curl --fail --location --silent --show-error \
-  https://github.com/Dwsy/pi-grok-native/releases/latest/download/install.sh | sh
+  https://github.com/Dwsy/pi-grok-build/releases/latest/download/install.sh | sh
 ```
 
 On Windows x64, run the PowerShell installer:
 
 ```powershell
-irm https://github.com/Dwsy/pi-grok-native/releases/latest/download/install.ps1 | iex
+irm https://github.com/Dwsy/pi-grok-build/releases/latest/download/install.ps1 | iex
 ```
 
 Set `GROK_PI_VERSION=vX.Y.Z` before either command to install a specific release, or set `GROK_PI_INSTALL_DIR` to change the installation directory. The installer reports any required `PATH` update.

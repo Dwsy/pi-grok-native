@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-REPOSITORY="Dwsy/pi-grok-native"
+REPOSITORY="Dwsy/pi-grok-build"
 VERSION="${GROK_PI_VERSION:-latest}"
 INSTALL_DIR="${GROK_PI_INSTALL_DIR:-$HOME/.local/bin}"
 
