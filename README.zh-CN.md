@@ -77,7 +77,54 @@ flowchart LR
 - npm
 - Python 3（用于验证脚本）
 
-## 构建
+## 安装发布二进制
+
+每个匹配 `v*` 的 Git tag 都会发布三个 `grok-pi` 资产：macOS ARM64、Linux x64 和 Windows x64。发布二进制依赖外部安装的 Pi CLI，请先安装：
+
+```bash
+npm install --global @earendil-works/pi-coding-agent
+```
+
+### macOS ARM64
+
+```bash
+mkdir -p ~/.local/bin
+curl --fail --location --silent --show-error \
+  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-macos-aarch64.tar.gz \
+  | tar -xz -C ~/.local/bin
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+```
+
+### Linux x64
+
+```bash
+mkdir -p ~/.local/bin
+curl --fail --location --silent --show-error \
+  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-linux-x86_64.tar.gz \
+  | tar -xz -C ~/.local/bin
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+```
+
+### Windows x64（PowerShell）
+
+```powershell
+$bin = "$env:LOCALAPPDATA\grok-pi\bin"
+New-Item -ItemType Directory -Force -Path $bin | Out-Null
+Invoke-WebRequest `
+  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-windows-x86_64.zip `
+  -OutFile "$env:TEMP\grok-pi.zip"
+Expand-Archive -Path "$env:TEMP\grok-pi.zip" -DestinationPath $bin -Force
+[Environment]::SetEnvironmentVariable('Path', "$([Environment]::GetEnvironmentVariable('Path', 'User'));$bin", 'User')
+$env:Path += ";$bin"
+```
+
+修改 `PATH` 后请重新打开终端，再通过 Pi 启动发布二进制：
+
+```bash
+grok-pi --pi-bin pi --pi-cwd /path/to/project -- --no-session
+```
+
+## 从源码构建
 
 ```bash
 ./build.sh

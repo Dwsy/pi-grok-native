@@ -77,7 +77,54 @@ For field-level coverage and intentional omissions, see the [feature matrix](FEA
 - npm
 - Python 3 for verification scripts
 
-## Build
+## Install a release binary
+
+Every Git tag matching `v*` publishes three `grok-pi` assets: macOS ARM64, Linux x64, and Windows x64. The release binary uses an externally installed Pi CLI; install it first:
+
+```bash
+npm install --global @earendil-works/pi-coding-agent
+```
+
+### macOS ARM64
+
+```bash
+mkdir -p ~/.local/bin
+curl --fail --location --silent --show-error \
+  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-macos-aarch64.tar.gz \
+  | tar -xz -C ~/.local/bin
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+```
+
+### Linux x64
+
+```bash
+mkdir -p ~/.local/bin
+curl --fail --location --silent --show-error \
+  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-linux-x86_64.tar.gz \
+  | tar -xz -C ~/.local/bin
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+```
+
+### Windows x64 (PowerShell)
+
+```powershell
+$bin = "$env:LOCALAPPDATA\grok-pi\bin"
+New-Item -ItemType Directory -Force -Path $bin | Out-Null
+Invoke-WebRequest `
+  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-windows-x86_64.zip `
+  -OutFile "$env:TEMP\grok-pi.zip"
+Expand-Archive -Path "$env:TEMP\grok-pi.zip" -DestinationPath $bin -Force
+[Environment]::SetEnvironmentVariable('Path', "$([Environment]::GetEnvironmentVariable('Path', 'User'));$bin", 'User')
+$env:Path += ";$bin"
+```
+
+Open a new terminal after changing `PATH`, then start the release binary with Pi:
+
+```bash
+grok-pi --pi-bin pi --pi-cwd /path/to/project -- --no-session
+```
+
+## Build from source
 
 ```bash
 ./build.sh
