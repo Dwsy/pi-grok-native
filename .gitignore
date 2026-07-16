@@ -1,0 +1,37 @@
+# Dependencies and generated artifacts
+**/node_modules/
+**/target/
+**/dist/
+**/coverage/
+**/.nyc_output/
+
+# Logs and local runtime output
+*.log
+*.cpuprofile
+*.tsbuildinfo
+verification-logs/
+tui-debug.log
+compaction-results/
+
+# Environment and local agent state
+.env
+.env.*
+!.env.example
+.pi_config/
+.pi/hf-sessions/
+.pi/hf-sessions-backup/
+
+# IDE and operating system files
+.DS_Store
+.vscode/
+.zed/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# Package-specific generated files
+**/binaries/
+**/dist-chrome/
+**/dist-firefox/
