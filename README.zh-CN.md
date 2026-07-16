@@ -79,48 +79,25 @@ flowchart LR
 
 ## 安装发布二进制
 
-每个匹配 `v*` 的 Git tag 都会发布三个 `grok-pi` 资产：macOS ARM64、Linux x64 和 Windows x64。发布二进制依赖外部安装的 Pi CLI，请先安装：
+每个匹配 `v*` 的 Git tag 都会发布平台二进制及安装脚本。Unix 安装脚本会自动识别 macOS ARM64 或 Linux x64，下载对应的最新 release，并默认安装 `grok-pi` 到 `~/.local/bin`：
+
+```bash
+curl --fail --location --silent --show-error \
+  https://github.com/Dwsy/pi-grok-native/releases/latest/download/install.sh | sh
+```
+
+Windows x64 请执行 PowerShell 安装脚本：
+
+```powershell
+irm https://github.com/Dwsy/pi-grok-native/releases/latest/download/install.ps1 | iex
+```
+
+在任一命令前设置 `GROK_PI_VERSION=vX.Y.Z` 可安装指定版本；设置 `GROK_PI_INSTALL_DIR` 可更改安装目录。脚本会提示所需的 `PATH` 更新。
+
+安装 Pi 后运行 `grok-pi`：
 
 ```bash
 npm install --global @earendil-works/pi-coding-agent
-```
-
-### macOS ARM64
-
-```bash
-mkdir -p ~/.local/bin
-curl --fail --location --silent --show-error \
-  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-macos-aarch64.tar.gz \
-  | tar -xz -C ~/.local/bin
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
-```
-
-### Linux x64
-
-```bash
-mkdir -p ~/.local/bin
-curl --fail --location --silent --show-error \
-  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-linux-x86_64.tar.gz \
-  | tar -xz -C ~/.local/bin
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-```
-
-### Windows x64（PowerShell）
-
-```powershell
-$bin = "$env:LOCALAPPDATA\grok-pi\bin"
-New-Item -ItemType Directory -Force -Path $bin | Out-Null
-Invoke-WebRequest `
-  https://github.com/Dwsy/pi-grok-native/releases/latest/download/grok-pi-windows-x86_64.zip `
-  -OutFile "$env:TEMP\grok-pi.zip"
-Expand-Archive -Path "$env:TEMP\grok-pi.zip" -DestinationPath $bin -Force
-[Environment]::SetEnvironmentVariable('Path', "$([Environment]::GetEnvironmentVariable('Path', 'User'));$bin", 'User')
-$env:Path += ";$bin"
-```
-
-修改 `PATH` 后请重新打开终端，再通过 Pi 启动发布二进制：
-
-```bash
 grok-pi --pi-bin pi --pi-cwd /path/to/project -- --no-session
 ```
 

@@ -71,11 +71,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download release assets
+      - name: Check out release scripts
+        uses: actions/checkout@v4
+
+      - name: Download release binaries
         uses: actions/download-artifact@v4
         with:
           path: release-assets
           merge-multiple: true
+
+      - name: Add installer scripts
+        shell: bash
+        run: |
+          cp install.sh install.ps1 release-assets/
+          chmod +x release-assets/install.sh
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
